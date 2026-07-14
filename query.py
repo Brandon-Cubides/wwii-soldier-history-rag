@@ -11,14 +11,14 @@ Usage:
 
 import chromadb
 import anthropic
-
+from dotenv import load_dotenv
+load_dotenv()
 TOP_K = 5  # how many chunks to retrieve per question
 
 chroma_client = chromadb.PersistentClient(path="chroma_db")
 collection = chroma_client.get_or_create_collection(name="history_sources")
 
 claude_client = anthropic.Anthropic()
-
 
 def retrieve(question, k=TOP_K):
     """Find the k most relevant chunks for a question."""

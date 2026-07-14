@@ -13,7 +13,8 @@ Usage:
 import os
 import glob
 import chromadb
-
+from dotenv import load_dotenv
+load_dotenv()
 SOURCES_DIR = "sources"
 CHUNK_SIZE = 800      # characters per chunk (roughly 150-200 words)
 CHUNK_OVERLAP = 150   # overlap so we don't cut a sentence's meaning in half
